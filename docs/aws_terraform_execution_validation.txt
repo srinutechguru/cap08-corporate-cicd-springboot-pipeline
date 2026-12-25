@@ -1,0 +1,20 @@
+================================================================================
+cap08-corporate-cicd-springboot-pipeline — METHOD 2: AWS EKS RUNBOOK
+================================================================================
+
+1. Update kubeconfig for Your EKS Cluster
+   aws eks update-kubeconfig --region ap-south-1 --name srinutechguru-eks
+
+2. Provision Namespaces via Terraform
+   cd terraform/method2-aws-eks
+   terraform init && terraform validate && terraform apply -auto-approve
+   cd ../..
+
+3. Apply RBAC & Deploy Prod Overlay (HPA + PDB + AWS ALB Ingress)
+   kubectl apply -f k8s/rbac/ -n cap08-prod
+   kubectl apply -k k8s/overlays/prod
+   kubectl get hpa,pdb,ingress -n cap08-prod
+
+4. Cleanup
+   kubectl delete -k k8s/overlays/prod
+   cd terraform/method2-aws-eks && terraform destroy -auto-approve && cd ../..
