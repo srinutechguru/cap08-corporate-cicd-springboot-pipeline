@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: jenkins-deployer
+  labels:
+    app: cap08-corporate-cicd
+    managed-by: kubectl
