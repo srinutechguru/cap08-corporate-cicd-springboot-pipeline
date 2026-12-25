@@ -1,0 +1,25 @@
+================================================================================
+cap08-corporate-cicd-springboot-pipeline — JENKINS, GMAIL & SLACK SETUP
+================================================================================
+
+1. Required Jenkins Plugins
+   - Pipeline, Git, Maven Integration, SonarQube Scanner, Email Extension (emailext),
+     Slack Notification (optional; pipeline uses direct curl webhook), Credentials Binding
+
+2. Required Jenkins Credentials
+   - sonarqube-token                 (Secret text)
+   - nexus-creds                     (Username/Password)
+   - dockerhub-creds                 (Username/Password -> srinutechguru)
+   - k8s-jenkins-deployer-kubeconfig (Secret file — scoped to cap08-dev SA)
+   - slack-webhook-url               (Secret text -> #srinutechguru-cicd)
+
+3. Gmail SMTP Setup (Manage Jenkins -> System -> Extended E-mail Notification)
+   - SMTP Server: smtp.gmail.com
+   - SMTP Port: 465 (SSL enabled)
+   - Auth: Your Gmail address + Google App Password (16-char, NOT normal password)
+   - Default Content Type: HTML
+
+4. Run Pipeline Job
+   - Name: cap08-corporate-cicd
+   - Repo: https://github.com/srinutechguru/cap08-corporate-cicd-springboot-pipeline.git
+   - Script Path: Jenkinsfile

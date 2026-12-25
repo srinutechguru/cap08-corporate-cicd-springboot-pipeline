@@ -1,0 +1,21 @@
+================================================================================
+cap08-corporate-cicd-springboot-pipeline — K8S RBAC & REQUIRED PORTS
+================================================================================
+
+Service / Component          Port(s)        Purpose
+--------------------------------------------------------------------------------
+Jenkins Controller           8080, 50000    Web UI & inbound agent JNLP port
+SonarQube                    9000           SAST UI & scanner API
+Nexus Repository 3           8081           Maven Releases / Snapshots UI & API
+Kubernetes API Server        6443           Control-plane API
+etcd                         2379–2380      Cluster state store
+kubelet                      10250          Node agent
+kube-scheduler               10259          Control-plane scheduler
+kube-controller-manager      10257          Control-plane controller manager
+NodePort Range               30000–32767    External NodePort services
+Spring Boot App (cap08)      8080           Container HTTP + /actuator/health
+
+Service Types:
+- ClusterIP    : Internal-only cluster communication (default in k8s/base/service.yaml)
+- NodePort     : Exposes static port 30000-32767 on each node
+- LoadBalancer : Cloud-managed external LB (used via AWS ALB Ingress in prod overlay)
