@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cap08-corporate-cicd
+  labels:
+    app: cap08-corporate-cicd
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cap08-corporate-cicd
+  template:
+    metadata:
+      labels:
+        app: cap08-corporate-cicd
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: cap08-corporate-cicd
+          image: srinutechguru/cap08-corporate-cicd:v1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: APP_ENV
+              value: "dev"
+            - name: APP_VERSION
+              value: "v1.0.0"
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+            initialDelaySeconds: 25
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "192Mi"
+            limits:
+              cpu: "500m"
+              memory: "384Mi"
